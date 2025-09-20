@@ -1,0 +1,143 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - TMS_Project</title>
+
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/TMS_Project.styles.css" asp-append-version="true" />
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" rel="stylesheet">
+
+    <style>
+        body {
+            display: flex;
+            /* min-height: 100vh; */
+            margin: 0;
+        }
+
+        /* Sidebar */
+        .sidebar {
+            min-width: 250px;
+            max-width: 250px;
+            color: #0d6efd;
+            border: 2px solid #0d6efd;
+            transition: all 0.3s;
+            height: 100vh;
+        }
+
+            .sidebar h3 {
+                padding: 20px;
+                text-align: center;
+                margin: 0;
+                border-bottom: solid #007bff 5px;
+            }
+
+            .sidebar ul {
+                padding-left: 0;
+                margin: 0;
+                list-style: none;
+            }
+
+                .sidebar ul li a {
+                    padding: 12px 20px;
+                    font-size: 1rem;
+                    display: block;
+                    color: #0d6efd;
+                    text-decoration: none;
+                    transition: 0.3s;
+                }
+
+                    .sidebar ul li a:hover {
+                        background: #007bff;
+                        color: #fff;
+                        text-decoration: none;
+                    }
+
+                    .sidebar ul li a i {
+                        margin-right: 10px;
+                    }
+
+        /* Content */
+        .content {
+            /* margin-left: 250px; */
+            flex: 1;
+            padding: 20px;
+            background: #fff;
+        }
+        
+        footer {
+            margin-top: 20px;
+        }
+        #foot{
+            widht:60px;
+        }
+       
+    </style>
+</head>
+<body>
+    <div class="sidebar">
+        <h3>TMS Project</h3>
+        <ul class="list-unstyled mt-2">
+            <li>
+                <a class="nav-link" asp-controller="Home" asp-action="Dashboard">
+                    <h4><i class="fa-solid fa-gauge" style="color: #3a80f8;"></i>Dashboard </h4>
+                </a>
+            </li>
+
+            <li>
+                <a data-bs-toggle="collapse" href="#userMenu" role="button" aria-expanded="false" aria-controls="userMenu">
+                    <i class="fa-solid fa-users" style="color: #3a80f8;"></i> User <i class="fa-solid fa-chevron-down float-end"></i>
+                </a>
+                <ul class="collapse list-unstyled ps-3" id="userMenu">
+                    <li>
+                        <a class="nav-link" asp-controller="User" asp-action="Add"><i class="fa-solid fa-user-plus" style="color: #3a80f8;"></i> User Registration</a>
+                    </li>
+                    <li>
+                        <a class="nav-link" asp-controller="User" asp-action="Index"><i class="fa-solid fa-list" style="color: #3a80f8;"></i> User List</a>
+                    </li>
+                </ul>
+            </li>
+
+            <li>
+                <a data-bs-toggle="collapse" href="#ProjectMenu" role="button" aria-expanded="false" aria-controls="ProjectMenu">
+                    <i class="fa-solid fa-diagram-project" style="color: #3a80f8;"></i>  Project <i class="fa-solid fa-chevron-down float-end"></i>
+                </a>
+                <ul class="collapse list-unstyled ps-3" id="ProjectMenu">
+                    <li>
+                        <a class="nav-link" asp-controller="Project" asp-action="AddProject"><i class="fa-solid fa-user-plus" style="color: #3a80f8;"></i>Add Project</a>
+                    </li>
+                    <li>
+                        <a class="nav-link" asp-controller="Project" asp-action="Index"><i class="fa-solid fa-list" style="color: #3a80f8;"></i> Project List</a>
+                    </li>
+
+                </ul>
+            </li>
+        </ul>
+    </div>
+
+    <!-- Main Content -->
+    <div class="content">
+        <main role="main" class="pb-3">
+            @RenderBody()
+        </main>
+
+        <footer class="border-top footer text-muted">
+            <div class="container" id="foot">
+                &copy; 2025 - TMS_Project
+            </div>
+        </footer>
+    </div>
+
+    <!-- Scripts -->
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://code.jquery.com/ui/1.13.2/jquery-ui.min.js"></script>  
+    <script src="https://cdn.ckeditor.com/4.21.0/standard/ckeditor.js"></script>
+
+    <script src="https://cdn.datatables.net/1.13.6/js/jquery.dataTables.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

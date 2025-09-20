@@ -1,0 +1,96 @@
+﻿@model TMS_Project.Models.User
+
+@{
+    ViewBag.Title = "Add User";
+}
+
+<div class="container mt-1">
+    <div class="row justify-content-center">
+        <div class="col-md-12">
+            <div class="card shadow-sm rounded-3">
+                <div class="card-header bg-primary text-white">
+                    <h3 class="text-start">
+                        @(Model != null && Model.Id != 0 ? "Update Details" : "User Registration")
+                    </h3>
+                </div>
+                <div class="card-body mt-4">
+                    @using (Html.BeginForm(Model != null && Model.Id != 0 ? "Edit" :"Add", "User", FormMethod.Post, new { @class = "needs-validation" }))
+                    {
+                        @Html.HiddenFor(m => m.Id)
+
+                        <div class="row g-3">
+                            <div class="col-md-4">
+                                <label class="form-label">First Name *</label>
+                                @Html.TextBoxFor(m => m.First_Name, new { @class = "form-control", placeholder = "Enter First Name" })
+                                @Html.ValidationMessageFor(m => m.First_Name, "", new { @class = "text-danger" })
+                            </div>
+
+                            <div class="col-md-4">
+                                <label class="form-label">Last Name *</label>
+                                @Html.TextBoxFor(m => m.Last_Name, new { @class = "form-control", placeholder = "Enter Last Name" })
+                                @Html.ValidationMessageFor(m => m.Last_Name, "", new { @class = "text-danger" })
+                            </div>
+
+                            <div class="col-md-4">
+                                <label class="form-label">Email *</label>
+                                @Html.TextBoxFor(m => m.Email, new { @class = "form-control", type = "email", placeholder = "Enter Email" })
+                                                            <span asp-validation-for="Email" class="text-danger">@ViewBag.wrong</span>
+
+                            </div>
+
+                            <div class="col-md-4">
+                                <label class="form-label">Mobile</label>
+                                @Html.TextBoxFor(m => m.Mobile, new { @class = "form-control", placeholder = "Enter Mobile" })
+                                @Html.ValidationMessageFor(m => m.Mobile, "", new { @class = "text-danger" })
+                            </div>
+
+                            <div class="col-md-4">
+                                <label class="form-label">DOB *</label>
+                                @Html.TextBoxFor(m => m.DOB, "{0:yyyy-MM-dd}", new { @class = "form-control", type = "text", id="datepicker" })
+                                @Html.ValidationMessageFor(m => m.DOB, "", new { @class = "text-danger" })
+                            </div>
+
+                            <div class="col-md-4">
+                                <label class="form-label">Role *</label>
+                                @Html.DropDownListFor(m => m.RoleId,
+                                    (SelectList)ViewBag.Roles,
+                                    "-- Select Role --",
+                                    new { @class = "form-select" })
+                                @Html.ValidationMessageFor(m => m.RoleId, "", new { @class = "text-danger" })
+                            </div>
+
+                            <div class="col-md-4">
+                                <label class="form-label">Password *</label>
+                                @Html.PasswordFor(m => m.Passwords, new { @class = "form-control", placeholder = "Enter Password" })
+                                @Html.ValidationMessageFor(m => m.Passwords, "", new { @class = "text-danger" })
+                            </div>
+                        </div>
+
+                        <div class="text-end mt-4">
+                            <button type="submit" class="btn btn-success px-4">
+                                @(Model != null && Model.Id != 0 ? "Update User" : "Add User")
+                            </button>
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<link rel="stylesheet" href="https://code.jquery.com/ui/1.13.2/themes/base/jquery-ui.css">
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+<script src="https://code.jquery.com/ui/1.13.2/jquery-ui.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-validate/1.19.5/jquery.validate.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-validation-unobtrusive/3.2.12/jquery.validate.unobtrusive.min.js"></script>
+
+<script>
+  $(function () {
+    $("#datepicker").datepicker({
+        dateFormat: "dd-mm-yyyy",   
+        changeMonth: true,
+        changeYear: true,
+        yearRange: "1950:2035"    
+    });
+  });
+</script>

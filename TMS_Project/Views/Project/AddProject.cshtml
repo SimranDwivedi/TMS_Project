@@ -1,0 +1,106 @@
+﻿@model TMS_Project.Models.Project
+
+@{
+    ViewBag.Title = "Add Project";
+}
+<style>
+    .start{
+        color:red;
+    }
+    </style>
+<div class="container mt-1">
+    <div class="row justify-content-center">
+        <div class="col-md-12">
+            <div class="card shadow-sm rounded-3">
+                <div class="card-header bg-primary text-white"><h3>
+                    @(Model != null && Model.Id != 0 ? "Update Project" : "Add Project")</h3>
+                </div>
+                <div class="card-body mt-4">
+                    @using (Html.BeginForm(Model != null && Model.Id != 0 ? "Edit" : "AddProject", "Project", FormMethod.Post, new { @class = "needs-validation" }))
+                    {
+                        @Html.HiddenFor(m => m.Id)
+
+                        <div class="row g-3">
+                            <div class="col-md-4">
+                                <label class="form-label">Project Name <span class="start">*</span></label>
+                                @Html.TextBoxFor(m => m.Project_Name,
+                                    new { @class = "form-control", placeholder = "Enter Project Name", required = "required" })
+                            @Html.ValidationMessageFor(m => m.Project_Name, "", new { @class = "text-danger" })
+
+                            </div>
+
+                            @* <div class="col-md-4">
+                                <label class="form-label">Description</label>
+                                @Html.TextBoxFor(m => m.Description,
+                                    new { @class = "form-control", placeholder = "Enter Description" })
+                            </div> *@
+                             <div class="col-md-4">
+                            <label class="form-label">Team Leader <span class="start">*</span></label>
+                                @Html.DropDownListFor(m => m.UserId,
+                                    (SelectList)ViewBag.UserId,
+                                    "-- Select User --",
+                                    new { @class = "form-select", required = "required" })
+                            </div>
+
+                            <div class="col-md-4">
+                                <label class="form-label">Expected Deadline <span class="start">*</span></label>
+                                 @Html.TextBoxFor(m => m.Expected_Deadline, "{0:dd-MM-YYYY}",
+                                     new { @class = "form-control", type = "text", id = "datepicker", required = "required" })
+                            </div>
+
+
+
+                           
+
+                            <div class="col-md-4">
+                            <label class="form-label">Status <span class="start">*</span></label>
+                                @Html.DropDownListFor(m => m.Status,
+                                    (SelectList)ViewBag.Status,
+                                    "-- Select Status --",
+                                    new { @class = "form-select", required = "required" })
+                            </div>
+
+                            <div class="col-md-4">
+                            <label class="form-label">Priority <span class="start">*</span></label>
+                                @Html.DropDownListFor(m => m.Priority,
+                                    (SelectList)ViewBag.Priority,
+                                    "-- Select Priority --",
+                                    new { @class = "form-select", required = "required" })
+                            </div>
+                        </div>
+                        <div class="col-md-12 mt-2">
+    <label class="form-label">Description</label>
+    @Html.TextAreaFor(m => m.Description,
+        new { @class = "form-control", id = "DescriptionEditor", rows = "5", placeholder = "Enter Description" })
+</div>
+                        <div class="text-end mt-4">
+                        <button type="submit" class="btn btn-success px-4">
+                            @(Model != null && Model.Id != 0 ? "Update Project" : "Add Project")
+                        </button>
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<link rel="stylesheet" href="https://code.jquery.com/ui/1.13.2/themes/base/jquery-ui.css">
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+<script src="https://code.jquery.com/ui/1.13.2/jquery-ui.min.js"></script>
+
+<script>
+  $(function () {
+    $("#datepicker").datepicker({
+        dateFormat: "yy-mm-dd",   
+        changeMonth: true,
+        changeYear: true,
+        yearRange: "2000:2035"    
+    });
+           CKEDITOR.replace("DescriptionEditor",{
+        enterMode: CKEDITOR.ENTER_BR,        
+        shiftEnterMode: CKEDITOR.ENTER_P     
+    });
+  });
+</script>
+

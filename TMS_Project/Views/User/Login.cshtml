@@ -1,0 +1,71 @@
+﻿@model TMS_Project.Models.User
+@{
+    Layout = null;
+    
+}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Login - TMS</title>
+
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+</head>
+<body class="bg-light">
+
+    <div class="d-flex justify-content-center align-items-center vh-100">
+        <div class="card shadow-lg p-4" style="width: 400px; border-radius: 15px;">
+            <h3 class="text-center mb-4 text-primary">🔐 User Login</h3>
+
+            @using (Html.BeginForm("Login", "User", FormMethod.Post))
+            {
+                <div class="mb-3">
+                    <label class="form-label">Email</label>
+                    <input type="email" name="Email" class="form-control" placeholder="Enter your email"  />
+                            <span asp-validation-for="Email" class="text-danger">@ViewBag.Emailerr</span>
+
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Password</label>
+                    <input type="password" name="Passwords" class="form-control" placeholder="Enter your password" required />
+                    @Html.ValidationMessageFor(m => m.Passwords, "", new { @class = "text-danger" })
+
+                </div>
+
+                <div class="d-grid mb-3">
+                    <button type="submit" class="btn btn-primary btn-lg login-btn">Login</button>
+
+                            <span asp-validation-for="Email" class="text-danger">@ViewBag.Error</span>
+
+                </div>
+
+                <div class="text-center">
+                    <small class="text-muted">Don’t have an account? 
+                        <a href="@Url.Action("Register","Registration")" class="text-decoration-none">Register</a>
+                    </small>
+                </div>
+            }
+        </div>
+    </div>
+    <script>
+        
+
+        // Delete button click
+        $(document).on("click", ".login-btn", function () {
+            var userId = $(this).data("id");
+            $("#deleteForm").attr("action", "/Home/Member/" + userId);
+        });
+    });
+    
+</script>
+
+    <!-- Bootstrap JS -->
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+</body>
+</html>
