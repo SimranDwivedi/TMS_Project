@@ -9,3 +9,11 @@ obj/
 *.log
 *.tmp
 *.db
+# Visual Studio files
+
+
+*.dbmdl
+
+# Others
+*.pdb
+*.cache
