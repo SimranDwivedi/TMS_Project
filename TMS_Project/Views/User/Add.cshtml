@@ -2,6 +2,7 @@
 
 @{
     ViewBag.Title = "Add User";
+    bool hidePassword = (Model != null && Model.Id != 0);
 }
 
 <div class="container mt-1">
@@ -46,7 +47,7 @@
 
                             <div class="col-md-4">
                                 <label class="form-label">DOB *</label>
-                                @Html.TextBoxFor(m => m.DOB, "{0:yyyy-MM-dd}", new { @class = "form-control", type = "text", id="datepicker" })
+                                @Html.TextBoxFor(m => m.DOB, "", new { @class = "form-control", type = "text", id="datepicker" })
                                 @Html.ValidationMessageFor(m => m.DOB, "", new { @class = "text-danger" })
                             </div>
 
@@ -58,8 +59,8 @@
                                     new { @class = "form-select" })
                                 @Html.ValidationMessageFor(m => m.RoleId, "", new { @class = "text-danger" })
                             </div>
-
-                            <div class="col-md-4">
+                         
+                            <div class="col-md-4" >
                                 <label class="form-label">Password *</label>
                                 @Html.PasswordFor(m => m.Passwords, new { @class = "form-control", placeholder = "Enter Password" })
                                 @Html.ValidationMessageFor(m => m.Passwords, "", new { @class = "text-danger" })
@@ -87,10 +88,13 @@
 <script>
   $(function () {
     $("#datepicker").datepicker({
-        dateFormat: "dd-mm-yyyy",   
+        dateFormat: "dd-mm-yy",   
         changeMonth: true,
         changeYear: true,
-        yearRange: "1950:2035"    
+        
+           yearRange: "1950:" + new Date().getFullYear(),  
+          maxDate: 0
     });
   });
+
 </script>

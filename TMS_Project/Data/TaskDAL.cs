@@ -184,6 +184,22 @@ namespace TMS_Project.Data
                 updateCmd.ExecuteNonQuery();
             }
         }
-
+        public bool UpdateStatus(List<int> taskIds, string status)
+        {
+            using (var con = new MySqlConnection(connectionstring))
+            {
+                con.Open();
+                foreach (var taskId in taskIds)
+                {
+                    using (var cmd = new MySqlCommand("UPDATE Tasks SET Status=@status WHERE Id=@id", con))
+                    {
+                        cmd.Parameters.AddWithValue("@status", status);
+                        cmd.Parameters.AddWithValue("@id", taskId);
+                        cmd.ExecuteNonQuery();
+                    }
+                }
+            }
+            return true;
+        }
     }
 }

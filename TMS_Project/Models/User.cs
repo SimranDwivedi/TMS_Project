@@ -10,7 +10,7 @@ namespace TMS_Project.Models
         public int Id { get; set; }
         [Required(ErrorMessage ="First name is required")]
         public string? First_Name { get; set; }
-        [Required(ErrorMessage = "First name is required")]
+        [Required(ErrorMessage = "Last name is required")]
         public string? Last_Name { get; set; }
         [RegularExpression(@"^[6-9]\d{9}$", ErrorMessage = "Invalid mobile number")]
         [StringLength(10, MinimumLength = 10, ErrorMessage = "Mobile number must be 10 digits")]

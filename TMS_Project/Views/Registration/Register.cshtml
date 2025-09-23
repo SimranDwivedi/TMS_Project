@@ -37,26 +37,32 @@
                             <div class="col-md-12">
                                 <label class="form-label">First Name *</label>
                                 @Html.TextBoxFor(m => m.First_Name, new { @class = "form-control", placeholder = "Enter First Name", required = "required" })
+                                @Html.ValidationMessageFor(m => m.First_Name, "", new { @class = "text-danger" })
+
                             </div>
 
                             <div class="col-md-12">
                                 <label class="form-label">Last Name</label>
                                 @Html.TextBoxFor(m => m.Last_Name, new { @class = "form-control", placeholder = "Enter Last Name" })
+                                @Html.ValidationMessageFor(m => m.Last_Name, "", new { @class = "text-danger" })
                             </div>
 
                             <div class="col-md-12">
                                 <label class="form-label">Email *</label>
                                 @Html.TextBoxFor(m => m.Email, new { @class = "form-control", type = "email", placeholder = "Enter Email", required = "required" })
+                                @Html.ValidationMessageFor(m => m.Email, "", new { @class = "text-danger" })
                             </div>
 
                             <div class="col-md-12">
                                 <label class="form-label">Mobile</label>
                                 @Html.TextBoxFor(m => m.Mobile, new { @class = "form-control", placeholder = "Enter Mobile" })
+                                @Html.ValidationMessageFor(m => m.Mobile, "", new { @class = "text-danger" })
                             </div>
 
                             <div class="col-md-12">
                                 <label class="form-label">DOB *</label>
                                 @Html.TextBoxFor(m => m.DOB, "{0:yyyy-MM-dd}", new { @class = "form-control", type = "text",id="datepicker", required = "required" })
+                                @Html.ValidationMessageFor(m => m.DOB, "", new { @class = "text-danger" })
                             </div>
 
                             <div class="col-md-12">
@@ -65,11 +71,13 @@
         (SelectList)ViewBag.Roles,
         "-- Select Role --",
         new { @class = "form-select", required = "required" })
+        @Html.ValidationMessageFor(m => m.RoleId, "", new { @class = "text-danger" })
 </div>
 
                             <div class="col-md-12">
                                 <label class="form-label">Password *</label>
                                 @Html.PasswordFor(m => m.Passwords, new { @class = "form-control", placeholder = "Enter Password", required = "required" })
+                                @Html.ValidationMessageFor(m => m.Passwords, "", new { @class = "text-danger" })
                             </div>
                         </div>
 
@@ -89,6 +97,9 @@
 <link rel="stylesheet" href="https://code.jquery.com/ui/1.13.2/themes/base/jquery-ui.css">
 <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
 <script src="https://code.jquery.com/ui/1.13.2/jquery-ui.min.js"></script>
+<script src="~/lib/jquery/dist/jquery.min.js"></script>
+<script src="~/lib/jquery-validation/dist/jquery.validate.min.js"></script>
+<script src="~/lib/jquery-validation-unobtrusive/jquery.validate.unobtrusive.min.js"></script>
 
 <script>
   $(function () {

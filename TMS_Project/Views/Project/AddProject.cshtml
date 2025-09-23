@@ -44,7 +44,7 @@
 
                             <div class="col-md-4">
                                 <label class="form-label">Expected Deadline <span class="start">*</span></label>
-                                 @Html.TextBoxFor(m => m.Expected_Deadline, "{0:dd-MM-YYYY}",
+                                 @Html.TextBoxFor(m => m.Expected_Deadline, "",
                                      new { @class = "form-control", type = "text", id = "datepicker", required = "required" })
                             </div>
 
@@ -92,11 +92,12 @@
 <script>
   $(function () {
     $("#datepicker").datepicker({
-        dateFormat: "yy-mm-dd",   
+        dateFormat: "dd-mm-yy",   
         changeMonth: true,
         changeYear: true,
-        yearRange: "2000:2035"    
-    });
+          yearRange: "1950:" + new Date().getFullYear(),  
+          maxDate: 0
+      });
            CKEDITOR.replace("DescriptionEditor",{
         enterMode: CKEDITOR.ENTER_BR,        
         shiftEnterMode: CKEDITOR.ENTER_P     

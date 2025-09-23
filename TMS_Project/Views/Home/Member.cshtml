@@ -10,100 +10,146 @@
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Login - TMS</title>
-
+    <title>Tasks - TMS</title>
     <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
-
     <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="https://cdn.datatables.net/1.13.6/css/jquery.dataTables.min.css" />
 </head>
 <body class="bg-light">
-<div class="container-fluid mt-1 mb-3">
-    <div class="row justify-content-center">
-        <div class="col-lg-12">
-            <div class="card shadow-sm nav rounded-3">
-                <div class="card-header bg-primary text-white">
-                    <h3 class="text-start">Your Tasks</h3>
 
+    <div class="container-fluid mt-1 mb-3">
+        <div class="row justify-content-center">
+            <div class="col-lg-12">
+                <div class="card shadow-sm nav rounded-3">
+                    <div class="card-header bg-primary text-white">
+                        <h3 class="text-start">Your Tasks</h3>
+                    </div>
                 </div>
-
             </div>
         </div>
     </div>
-</div>
 
-<table id="userTable" class=" container-fluid table table-bordered table-striped mt-5 pt-3">
-    <thead>
-        <tr>
-            <th>Sr.No.</th>
-            <th>Title</th>
-            <th>Project Name</th>
-            <th>Description</th>
-            <th>Project Leader</th>
-            <th>DueDate</th>
-           
-    </thead>
-    <tbody>
-        @foreach (var emp in Model.Select((item, index) => new { item, index }))
-        {
+    <button type="button" class="btn btn-success response ms-3 mb-3 mt-3 col-sm-1 text-center" data-bs-toggle="modal" data-bs-target="#statusModal">
+        Response
+    </button>
+
+    <table id="userTable" class="container-fluid table table-bordered table-striped mt-5 pt-3">
+        <thead>
             <tr>
-                <td>@(emp.index + 1)</td>
-                <td>@emp.item.Title</td>
-                <td>@emp.item.PName</td>
-                <td>@emp.item.Description</td>
-                <td>@emp.item.Pleader</td>
-                <td>@emp.item.DueDate.ToString("yyyy-MM-dd")</td>
-              
+                <th>Sr.No.</th>
+                <th style="display:none;">ID</th>
+                <th>Response</th>
+                <th>Title</th>
+                <th>Project Name</th>
+                <th>Description</th>
+                <th>Project Leader</th>
+                <th>Status</th>
+                <th>Priority</th>
+                <th>DueDate</th>
             </tr>
-        }
-    </tbody>
-</table>
+        </thead>
+        <tbody>
+            @foreach (var emp in Model.Select((item, index) => new { item, index }))
+            {
+                <tr>
+                    <td>@(emp.index + 1)</td>
+                    <td class="task-id" style="display:none;">@emp.item.Id</td>
+                    <td><input type="checkbox" class="check" /></td>
+                    <td>@emp.item.Title</td>
+                    <td>@emp.item.ProjectName</td>
+                    <td>@emp.item.Description</td>
+                    <td>@emp.item.Pleader</td>
+                    <td>@emp.item.SName</td>
+                    <td>@emp.item.PName</td>
+                    <td>@emp.item.DueDate.ToString("dd-MM-yyyy")</td>
+                </tr>
+            }
+        </tbody>
+    </table>
 
+    <div class="modal fade" id="statusModal" tabindex="-1" aria-labelledby="statusModalLabel" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="statusModalLabel">Update Status</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <label for="Status">Select Status:</label>
+                    <select class="form-select" id="Status" name="Status" required>
+                        <option value="" selected disabled>Select Status</option>
+                        @foreach (var status in ViewBag.StatusList as SelectList)
+                        {
+                            <option value="@status.Value">@status.Text</option>
+                        }
+                    </select>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                    <button type="button" id="saveStatus" class="btn btn-primary">Save</button>
+                </div>
+            </div>
+        </div>
+    </div>
 
-<!-- DataTables CSS -->
-<link rel="stylesheet" href="https://cdn.datatables.net/1.13.6/css/jquery.dataTables.min.css" />
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://cdn.datatables.net/1.13.6/js/jquery.dataTables.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
 
-<!-- jQuery -->
-<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
-
-<!-- DataTables JS -->
-<script src="https://cdn.datatables.net/1.13.6/js/jquery.dataTables.min.js"></script>
-
-<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
-<script>
+    <script>
         $(document).ready(function () {
-        $('#userTable').DataTable({
-            "paging": true,
-            "searching": true,
-            "ordering": true,
-            "info": true,
-            "lengthMenu": [5, 10, 25, 50],
-            "language": {
-                "search": "Search User:"
-                   
-            },
-                 "columnDefs": [
-                    { "orderable": false, "targets": [3,4] }
-                    // { "orderable": false, "targets": "_all" }
+            $('#userTable').DataTable({
+                paging: true,
+                searching: true,
+                ordering: true,
+                info: true,
+                lengthMenu: [5, 10, 25, 50],
+                columnDefs: [
+                    { orderable: false, targets: [2, 4, 5] } 
                 ]
+            });
+
+                    $("#saveStatus").click(function () {
+            let selectedIds = [];
+            $(".check:checked").each(function () {
+                let row = $(this).closest("tr");
+                let id = row.find(".task-id").text();
+                selectedIds.push(parseInt(id));
+            });
+
+            let status = $("#Status").val();
+
+            // if (selectedIds.length === 0) {
+            //     alert("Please select at least one task!");
+            //     return;
+            // }
+
+            // if (!status) {
+            //     alert("Please select a status!");
+            //     return;
+            // }
+
+            $.ajax({
+                url: '/Home/UpdateStatus',
+                type: 'POST',
+                contentType: 'application/json',
+                data: JSON.stringify({ TaskIds: selectedIds, Status: status }),
+                success: function (res) {
+                    if (res.success) {
+                        alert(res.message);
+                        location.reload();
+                    } else {
+                        alert("Error: " + res.message);
+                    }
+                },
+                error: function (xhr, status, error) {
+                    console.error(xhr.responseText);
+                    alert("Error updating status: " + error);
+                }
+            });
         });
 
-        
-    });
-
-</script>
-
-<br />
-    <!-- Scripts -->
-    <script src="~/lib/jquery/dist/jquery.min.js"></script>
-    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
-    <script src="https://code.jquery.com/ui/1.13.2/jquery-ui.min.js"></script>
-    <script src="https://cdn.ckeditor.com/4.21.0/standard/ckeditor.js"></script>
-
-    <script src="https://cdn.datatables.net/1.13.6/js/jquery.dataTables.min.js"></script>
-    <script src="~/js/site.js" asp-append-version="true"></script>
-
-<!-- Bootstrap JS -->
-<script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
-<script src="~/js/site.js" asp-append-version="true"></script>
+        });
+    </script>
 </body>
 </html>
