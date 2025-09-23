@@ -92,11 +92,10 @@
 <script>
   $(function () {
     $("#datepicker").datepicker({
-        dateFormat: "dd-mm-yy",   
+        dateFormat: "dd-MM-yy",   
         changeMonth: true,
         changeYear: true,
-          yearRange: "1950:" + new Date().getFullYear(),  
-          maxDate: 0
+          yearRange: "1950:2045"
       });
            CKEDITOR.replace("DescriptionEditor",{
         enterMode: CKEDITOR.ENTER_BR,        

@@ -169,7 +169,7 @@ namespace TMS_Project.Data
                             Email = reader["Email"].ToString(),
                             Mobile = reader["Mobile"].ToString(),
                             DOB = reader.GetDateTime("DOB"),
-                            Passwords = reader["Passwords"].ToString(),
+                            Passwords = reader["Passwords"]?.ToString(),
                             RoleId = reader.GetInt32("RoleId")
                         };
                     }

@@ -47,7 +47,8 @@
 
                             <div class="col-md-4">
                                 <label class="form-label">DOB *</label>
-                                @Html.TextBoxFor(m => m.DOB, "", new { @class = "form-control", type = "text", id="datepicker" })
+                                @Html.TextBoxFor(m => m.DOB, new { @class = "form-control", type = "text", id = "datepicker" })
+
                                 @Html.ValidationMessageFor(m => m.DOB, "", new { @class = "text-danger" })
                             </div>
 
@@ -59,10 +60,10 @@
                                     new { @class = "form-select" })
                                 @Html.ValidationMessageFor(m => m.RoleId, "", new { @class = "text-danger" })
                             </div>
-                         
-                            <div class="col-md-4" >
+                   
+<div class="col-md-4" style="@(hidePassword ? "display:none;" : "")">
                                 <label class="form-label">Password *</label>
-                                @Html.PasswordFor(m => m.Passwords, new { @class = "form-control", placeholder = "Enter Password" })
+                                @Html.TextBoxFor(m => m.Passwords, new { @class = "form-control", type="password" , placeholder = "Enter Password" })
                                 @Html.ValidationMessageFor(m => m.Passwords, "", new { @class = "text-danger" })
                             </div>
                         </div>
@@ -85,16 +86,16 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-validate/1.19.5/jquery.validate.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-validation-unobtrusive/3.2.12/jquery.validate.unobtrusive.min.js"></script>
 
+
 <script>
   $(function () {
     $("#datepicker").datepicker({
-        dateFormat: "dd-mm-yy",   
+        dateFormat: "dd-MM-yy",   
         changeMonth: true,
         changeYear: true,
-        
-           yearRange: "1950:" + new Date().getFullYear(),  
+          yearRange: "1950:" + new Date().getFullYear(),  
           maxDate: 0
-    });
+      });
   });
 
 </script>

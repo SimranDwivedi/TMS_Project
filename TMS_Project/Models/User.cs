@@ -26,7 +26,7 @@ namespace TMS_Project.Models
         public DateTime DOB { get; set; }
         [Required(ErrorMessage = "Password is required")]
         [MinLength(4, ErrorMessage = "Password must be at least 4 characters long")]
-        public string Passwords { get; set; } 
+        public string? Passwords { get; set; } 
         public int? CreatedBy { get; set; }
         [Required(ErrorMessage ="role id is required")]
         public int RoleId { get; set; }
